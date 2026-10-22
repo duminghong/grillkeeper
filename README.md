@@ -20,10 +20,13 @@
 
 ## 安装
 
-把整个 `grillkeeper/` 目录放到 `.trae/skills/`（项目级）或 `~/.trae-cn/skills/`（用户级）下即可。若 `git clone` 后手动拷贝，请排除 `.git/`（用 `robocopy /XD .git` 或 `rsync --exclude .git`），只带 `SKILL.md`、`references/`、`vendor/`、`README.md`。
+本仓库是标准 Agent Skill 目录（`SKILL.md` + 资源子目录），不绑定任何客户端。把它放进你所用的 agent 的 skills 根目录即可，安装目录名必须是 `grillkeeper`（等于 frontmatter 的 `name`）：
 
+**只拷贝，不生成。** `README.md` 与 `SKILL.md` 不可互换：前者给人读，后者是 agent 的行为真源。任何"照 README 内容新建一个 SKILL.md"的做法都会产出缺路由表与流程章节的空壳，并触发"SKILL.md 与 README 重复"告警。
+
+- 目录名必须等于 frontmatter 的 `name`（`grillkeeper`）：改成中文名或别名会导致加载失败或重名。
 - vendor 内所有上游 `SKILL.md` 已改名为 `SKILL.disabled.md`，防止宿主递归扫描把它们注册成独立 skill（撞名 + 违反"禁止外部 skill 分流"）。
-- `SKILL.md` 含 `disable-model-invocation: true`——自然语言**不会自动加载**本 skill，须显式调用 `/grillkeeper`。
+- `SKILL.md` 含 `disable-model-invocation: true`（客户端扩展字段）：支持它的宿主只在显式 `/grillkeeper` 时加载，不支持的宿主会退回按 `description` 自动匹配。
 
 ---
 
