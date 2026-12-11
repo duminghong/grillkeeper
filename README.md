@@ -76,8 +76,8 @@ grillkeeper/
     ├── staff-engineer-mode/ # 64 个工程专家 + 路由矩阵 + 71 模板（MIT © sirmarkz）
     ├── product-lifecycle-workbench/  # 8 种产品文档模板（许可未声明）
     ├── architecture-breaker-review/  # 架构破坏专家方法论（许可未声明）
-    ├── grilling/            # 访谈机制权威：设计树 + frontier（许可未声明）
-    └── domain-modeling/     # CONTEXT.md 术语表 + ADR 格式与判定
+    ├── grilling/            # 访谈机制权威：设计树 + frontier（MIT © Matt Pocock）
+    └── domain-modeling/     # CONTEXT.md 术语表 + ADR 格式与判定（MIT © Matt Pocock）
 ```
 
 ---
@@ -103,7 +103,8 @@ grillkeeper/
 ## 许可证与来源
 
 - `brooks-lint/`（MIT © 2025 hyhmrright）、`staff-engineer-mode/`（MIT © sirmarkz）：LICENSE 与 THIRD_PARTY_NOTICES 已随 vendor 原样保留
-- `product-lifecycle-workbench/`、`architecture-breaker-review/`、`grilling/`、`domain-modeling/`：**上游未声明许可，仅作本地参考；公开发布前需确认授权**
+- `grilling/`、`domain-modeling/`（MIT © Matt Pocock，上游 [mattpocock/skills](https://github.com/mattpocock/skills)）：许可证随附在 [vendor/mattpocock-LICENSE](vendor/mattpocock-LICENSE)
+- `product-lifecycle-workbench/`、`architecture-breaker-review/`：**上游未声明许可，仅作本地参考；公开发布前需确认授权**
 - 完整来源、版本、能力映射见 [vendor/SOURCES.md](vendor/SOURCES.md)
 
 ## 升级

@@ -12,10 +12,12 @@
 | `staff-engineer-mode/` | plugin `trae-remote-official:staff-engineer-mode` | 2.1.0 | MIT © sirmarkz（`LICENSE` 已随附） | 143 |
 | `product-lifecycle-workbench/` | plugin `trae-remote-official:product-lifecycle-workbench` | 0.2.1 | ⚠️ 未声明许可——仅作本地参考，公开发布前需确认授权 | 9 |
 | `architecture-breaker-review/` | 用户级 skill（`~/.trae-cn/skills/`） | 未标注 | ⚠️ 未声明许可——仅作本地参考，公开发布前需确认授权 | 1 |
-| `grilling/` | 项目级 skill（`.trae/skills/grilling`） | 未标注 | ⚠️ 未声明许可——仅作本地参考，公开发布前需确认授权 | 1 |
-| `domain-modeling/` | 项目级 skill（`.trae/skills/domain-modeling`） | 未标注 | ⚠️ 未声明许可——仅作本地参考，公开发布前需确认授权 | 3 |
+| `grilling/` | 项目级 skill（`.trae/skills/grilling`），最终上游 [mattpocock/skills](https://github.com/mattpocock/skills) 的 `skills/productivity/grilling` | 未标注（快照早于上游当前 main，措辞略有差异） | MIT © Matt Pocock（`mattpocock-LICENSE` 已随附） | 1 |
+| `domain-modeling/` | 项目级 skill（`.trae/skills/domain-modeling`），最终上游 [mattpocock/skills](https://github.com/mattpocock/skills) 的 `skills/engineering/domain-modeling` | 未标注（取自上游 `CONTEXT.md` → `GLOSSARY.md` 改名**之前**的约定） | MIT © Matt Pocock（`mattpocock-LICENSE` 已随附） | 3 |
 
 `brooks-lint/LICENSE`、`brooks-lint/THIRD_PARTY_NOTICES.md`、`staff-engineer-mode/LICENSE`、`staff-engineer-mode/THIRD_PARTY_NOTICES.md` 均已原样保留，符合 MIT 的声明保留要求。
+
+`grilling/` 与 `domain-modeling/` 的上游许可证原样保留在 `mattpocock-LICENSE`（文件头标注了覆盖范围），同样满足 MIT 的声明保留要求——这两个目录**不是**未授权内容，只是许可证原本随项目级 skill 一起被剥离了。
 
 ## 完整性说明
 

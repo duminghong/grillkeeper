@@ -77,7 +77,7 @@ compatibility: 自包含、无外部依赖；需可读 vendor/ 目录（179 个�
    - 按定基调附加检查：兼容=是 → 兼容性检查；最小改动 → 增量检查
    - 扫描分级（A 组 3 项每轮必跑 / B 组 11 项信号触发）、节点挂载门槛与 15 轮预算，见 `references/grill-protocol.md` 叠加 3
 5. **审查发现 = 挂进设计树的新节点**（以该决策为前置），随之进入 frontier；仅 🔴/🟡 级挂节点，🟢 记入残余观察
-6. **状态落盘**：基调两问落定后创建 `.grillkeeper/<slug>/session.md`（`<slug>` 由需求主题确定性生成、目录即身份；同名目录先核对文件头主题，同主题复用、异主题加 `-2`，禁止覆盖），每轮更新 frontier 快照与审查发现；收束时把打磨记录（§四，含**实施交接**段）写入同目录 `report.md`；中断重启先扫 `.grillkeeper/*/session.md`、核对文件头主题后重建状态，禁止凭记忆续跑（见 grill-protocol 叠加 7）
+6. **状态落盘**：基调两问落定后创建 `.grillkeeper/NNNN-<slug>/session.md`（`<slug>` 由需求主题确定性生成、目录前缀为全局递增四位序号；身份 = 主题 slug + 主题本身，冲突时先扫所有 `*-<slug>/` 核对主题复用同目录，禁止覆盖），每轮更新 frontier 快照与审查发现；收束时把打磨记录（§四，含**实施交接**段）写入同目录 `report.md`；中断重启先扫 `.grillkeeper/*/session.md`、核对文件头主题后重建状态，禁止凭记忆续跑（见 grill-protocol 叠加 7）
 7. **找事实是 agent 的职责**：需要环境事实时派 sub-agent 查，不要问用户；不要阻塞，只让下游问题等
 8. 收束 = **frontier 为空**（设计树每个分支都走过，无默默假设）；未获用户确认前不动手实施
 
@@ -234,16 +234,16 @@ compatibility: 自包含、无外部依赖；需可读 vendor/ 目录（179 个�
 ```
 .grillkeeper/
 ├── README.md          # 入口索引：布局说明 + 指向下列真源（唯一对外入口）
-├── <slug>/            # 会话归档单元（会话私有）：session.md / report.md / deliverables/ / artifacts/
+├── NNNN-<slug>/       # 会话归档单元（会话私有）：全局递增序号 + 主题 slug，内含 session.md / report.md / deliverables/ / artifacts/
 ├── project/           # 跨会话共享：CONTEXT.md / adr/NNNN-*.md
 ├── lint/              # 阶段三/四：config.yaml / history.json
 └── deliverables/      # 阶段五交付文档（无会话时的默认落点）
 ```
 
 - **入口索引**：`.grillkeeper/README.md` 在首次创建 `.grillkeeper/` 时生成（内容规则见 `references/grill-protocol.md` 叠加 7；会话清单实时扫描，不手工维护）
-- **只有 `<slug>/` 是会话私有**；`project/` 与 `lint/` 跨会话共享，**禁止**放进 `<slug>/`（否则术语表分叉、ADR 编号撞号）
+- **只有 `NNNN-<slug>/` 是会话私有**；`project/` 与 `lint/` 跨会话共享，**禁止**放进 `NNNN-<slug>/`（否则术语表分叉、ADR 编号撞号）
 - vendor 源内钉死路径的 4 个产物已**就地改写**到上表位置（仅路径字面量；清单见 `vendor/SOURCES.md` § 本地修改），**无解析层重定向**，故 standalone 与经由 skill 走同一路径
-- 阶段五交付文档默认写 `.grillkeeper/<slug>/deliverables/`（无会话时 `.grillkeeper/deliverables/`）；**用户显式指定输出路径时以用户为准**（交付物需对项目可见，例外放行）
+- 阶段五交付文档默认写 `.grillkeeper/NNNN-<slug>/deliverables/`（无会话时 `.grillkeeper/deliverables/`）；**用户显式指定输出路径时以用户为准**（交付物需对项目可见，例外放行）
 
 ### 配置加载
 - 文件名 `.grillkeeper/lint/config.yaml`（vendor 源已本地化至此路径），schema 与校验规则见 `references/risk-catalog.md` § 项目配置（权威为 `vendor/brooks-lint/skills/_shared/common.md` § Project Config）

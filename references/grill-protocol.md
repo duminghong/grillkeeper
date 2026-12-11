@@ -95,7 +95,7 @@ frontier 问题需要环境事实时（文件系统、工具、仓库状态）�
    ↓
 已确认决策 → 增量落 `.grillkeeper/project/`（CONTEXT.md / adr/）
    ↓
-frontier 快照 / 未落定节点 / 破防清单 → 写入 .grillkeeper/<slug>/session.md（见叠加 7）
+frontier 快照 / 未落定节点 / 破防清单 → 写入 .grillkeeper/NNNN-<slug>/session.md（见叠加 7）
    ↓
 重算 frontier（= 上游原步骤）
    ↓
@@ -143,7 +143,7 @@ frontier 为空？—— 否 → 下一轮 ／ 是 → 收束
 | 容量/成本粗算 | 涉及并发数、数据量、DB 往返 | 当场算量级：链路 DB 往返数 × 单次延迟；重试期望 = 1/(1-冲突率)；对照 `engineering-checklists.md` § performance-and-capacity |
 | 威胁建模 | 出现新信任边界（外部回调、用户输入、跨租户） | 过一遍输入校验/注入面/越权/凭据，对照 § secure-sdlc-and-threat-modeling |
 | 数据契约检查 | 涉及跨服务 payload / schema 演化 | 加字段 OK、改字段名禁止、版本策略；对照 § event-workflows |
-| 原型验证 | 状态机/复杂分支拿不准 | 中断访谈，生成一次性 HTML 原型（单文件、无依赖）写入 `.grillkeeper/<slug>/artifacts/`，验证分支后继续 |
+| 原型验证 | 状态机/复杂分支拿不准 | 中断访谈，生成一次性 HTML 原型（单文件、无依赖）写入 `.grillkeeper/NNNN-<slug>/artifacts/`，验证分支后继续 |
 | 历史记忆回查 | 话题命中本仓库既往决策 | 查 `.grillkeeper/project/CONTEXT.md` / `.grillkeeper/project/adr/` / `.grillkeeper/lint/history.json`，避免重复踩坑 |
 
 ### 叠加 5：禁止项（防止拖死节奏）
@@ -167,7 +167,7 @@ frontier 为空？—— 否 → 下一轮 ／ 是 → 收束
 
 > 对比：本协议旧版本要求"每个 ✅ 决策都写一行 ADR"，这与上游"ADR 要克制"直接冲突，已废弃。多数决策留在打磨记录里即可。
 
-### 叠加 7：会话产物落盘（`.grillkeeper/<slug>/`）
+### 叠加 7：会话产物落盘（`.grillkeeper/NNNN-<slug>/`）
 
 设计树结构、frontier 状态、未落定问题、破防场景清单默认只存在于对话上下文——长访谈遇会话中断/上下文压缩即丢失，且**静默丢失**（没人知道丢了什么）。补一条工作文件纪律。
 
@@ -176,7 +176,7 @@ frontier 为空？—— 否 → 下一轮 ／ 是 → 收束
 ```
 .grillkeeper/
 ├── README.md               # 入口索引：布局 + 真源指针（唯一对外入口）
-├── <slug>/                 # 一次访谈 = 一个归档单元（会话私有）
+├── NNNN-<slug>/            # 会话归档单元：全局递增序号 + 主题 slug（会话私有）
 │   ├── session.md          # 进行中快照：status open → closed
 │   ├── report.md           # 收束后：打磨记录（§四）+ 实施交接
 │   ├── deliverables/       # 可选，阶段五在会话内产出交付文档时的落点
@@ -190,20 +190,23 @@ frontier 为空？—— 否 → 下一轮 ／ 是 → 收束
 └── deliverables/           # 阶段五交付文档（无会话时的默认落点；用户指定路径时以用户为准）
 ```
 
-**只有 `<slug>/` 是会话私有**；`project/` 与 `lint/` 跨会话共享，**禁止**放进 `<slug>/`（否则术语表分叉、ADR 编号撞号）。
+**只有 `NNNN-<slug>/` 是会话私有**；`project/` 与 `lint/` 跨会话共享，**禁止**放进 `NNNN-<slug>/`（否则术语表分叉、ADR 编号撞号）。
 
-**入口索引**：`.grillkeeper/README.md` 在首次创建 `.grillkeeper/` 时生成，列布局与真源指针（术语表 → `project/CONTEXT.md`、决策 → `project/adr/`、配置 → `lint/config.yaml`、会话 → 各 `<slug>/report.md`）；会话清单由扫 `*/session.md` **实时得出，不手工维护**（避免索引与真源漂移）。
+**入口索引**：`.grillkeeper/README.md` 在首次创建 `.grillkeeper/` 时生成，列布局与真源指针（术语表 → `project/CONTEXT.md`、决策 → `project/adr/`、配置 → `lint/config.yaml`、会话 → 各 `NNNN-*/report.md`）；会话清单由扫 `*/session.md` **实时得出，不手工维护**（避免索引与真源漂移）。
 
 - **slug 生成规则**（确定性，同一主题必须得到同一 slug）：
   1. **取源**：需求主题的核心名词短语（取自第一轮用户原话，不自行润色改写）
   2. **归一化**：去掉标点与空白，保留中文、字母、数字；其余字符转 `-`；英文转小写；连续 `-` 折叠为一个；去首尾 `-`
   3. **截断**：最多 40 字符，超出按词边界截断（不切断多字节字符）
   4. 归一化后为空（主题缺失或全是标点）→ 用 `YYYYMMDD` 作 `<slug>`
-- **冲突处理**（**目录即身份**，一次存在性检查即可，禁止覆盖）：
-  1. `.grillkeeper/<slug>/` 不存在 → 直接创建
-  2. 已存在 → 读 `session.md` 文件头核对主题：
-     - **主题相同** → 复用该目录（同一需求绝不新建第二个目录）
-     - **主题不同** → 追加 `-2`、`-3` … 直到不冲突
+- **序号分配**（创建时全局递增，跟 ADR `NNNN-slug.md` 风格统一；序号只负责目录展示顺序，不进 session.md 文件头）：
+  1. 扫 `.grillkeeper/` 下所有匹配 `NNNN-*` 的会话目录（排除 `project/` `lint/` `deliverables/`）
+  2. 取现有最大序号 +1（四位补零，如 `0001`、`0042`）
+  3. 无已有目录 → 从 `0001` 开始
+- **冲突处理**（**主题 slug + 主题本身 = 身份**，序号前缀≠身份）：
+  1. 先扫 `.grillkeeper/` 下所有 `*-<slug>/` 目录（任意序号前缀），逐个读 `session.md` 文件头核对主题
+  2. **找到主题相同** → 复用该目录（保持它的原序号，不新分配）
+  3. **没找到** → 分配新序号，创建 `NNNN-<slug>/`
 - **创建时机**：第一轮定基调两问落定后创建目录与 `session.md`
 - **文件头**：`session.md` 创建时写入 `主题 / 基调（向后兼容 + 彻底程度）/ 开始时间 / status: open`，供恢复与冲突核对
 - **每轮写入**：`session.md` 内 frontier 快照（未落定节点编号 + 标题）为**当前状态区**，原地重写；新挂的 🔴/🟡 审查发现与破防场景清单为**历史累积区**，只追加。两区分离，避免"覆盖 vs 追加"歧义
@@ -253,7 +256,7 @@ frontier 为空？—— 否 → 下一轮 ／ 是 → 收束
 
 ### 收束时的打磨记录
 
-**落盘**：收束时写入 `.grillkeeper/<slug>/report.md`（与 `session.md` 同目录，见叠加 7）；同时把 `session.md` 文件头置 `status: closed`（`report.md` 恒在该目录，无需另记路径）。
+**落盘**：收束时写入 `.grillkeeper/NNNN-<slug>/report.md`（与 `session.md` 同目录，见叠加 7）；同时把 `session.md` 文件头置 `status: closed`（`report.md` 恒在该目录，无需另记路径）。
 
 ```markdown
 ## 需求打磨记录（含即时审查）— <需求名称>
